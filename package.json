@@ -5,7 +5,9 @@
   "scripts": {
     "postinstall": "bash setup-libs.sh",
     "setup": "bash setup-libs.sh",
-    "release": "node scripts/release.js"
+    "release": "node scripts/release.js",
+    "promote": "node scripts/media-agent.js",
+    "build": "bash scripts/build.sh"
   },
   "engines": {
     "node": ">=16"

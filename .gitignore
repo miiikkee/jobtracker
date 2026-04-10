@@ -18,5 +18,9 @@ node_modules/
 # Local secrets — never commit
 .env
 
-# Release drafts — review locally, don't commit
+# Release/promo drafts — review locally, don't commit
 release-draft.md
+promo-draft.md
+
+# Build output
+dist/
