@@ -1,0 +1,12 @@
+{
+  "name": "jobtracker",
+  "version": "3.0.0",
+  "description": "AI-powered job application tracker Chrome extension",
+  "scripts": {
+    "postinstall": "bash setup-libs.sh",
+    "setup": "bash setup-libs.sh"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

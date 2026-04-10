@@ -6,6 +6,24 @@ A Chrome extension that tracks your job applications, auto-reads Gmail to update
 
 ---
 
+## Quick Start
+
+```bash
+git clone https://github.com/YOUR_USERNAME/jobtracker.git
+cd jobtracker
+npm install          # downloads PDF/Word resume parsing libs (optional)
+```
+
+Then in Chrome:
+1. Open `chrome://extensions` → enable **Developer mode**
+2. Click **Load unpacked** → select the `jobtracker` folder
+3. Open **Settings** → paste your [Claude API key](https://console.anthropic.com)
+
+> `npm install` is optional — it downloads the libraries needed for PDF and Word resume upload.  
+> If you skip it, you can still paste resume text manually in Settings.
+
+---
+
 ## Features
 
 ### Application Tracking
@@ -64,8 +82,9 @@ cd jobtracker
 
 ### 2. Download optional libraries (for PDF/Word resume parsing)
 ```bash
-bash setup-libs.sh
+npm install
 ```
+> Runs `setup-libs.sh` automatically via postinstall. You can also run `bash setup-libs.sh` directly if you prefer not to use npm.
 
 ### 3. Load in Chrome
 1. Open `chrome://extensions`
