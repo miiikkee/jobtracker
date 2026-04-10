@@ -14,3 +14,9 @@ src/lib/mammoth.browser.min.js
 
 # Node (if you add a build step later)
 node_modules/
+
+# Local secrets — never commit
+.env
+
+# Release drafts — review locally, don't commit
+release-draft.md

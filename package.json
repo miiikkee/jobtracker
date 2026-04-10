@@ -4,7 +4,8 @@
   "description": "AI-powered job application tracker Chrome extension",
   "scripts": {
     "postinstall": "bash setup-libs.sh",
-    "setup": "bash setup-libs.sh"
+    "setup": "bash setup-libs.sh",
+    "release": "node scripts/release.js"
   },
   "engines": {
     "node": ">=16"
