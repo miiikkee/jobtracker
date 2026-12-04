@@ -9,7 +9,7 @@ A Chrome extension that tracks your job applications, auto-reads Gmail to update
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/jobtracker.git
+git clone https://github.com/miiikkee/jobtracker.git
 cd jobtracker
 npm install          # downloads PDF/Word resume parsing libs (optional)
 ```
@@ -76,7 +76,7 @@ Then in Chrome:
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/YOUR_USERNAME/jobtracker.git
+git clone https://github.com/miiikkee/jobtracker.git
 cd jobtracker
 ```
 
