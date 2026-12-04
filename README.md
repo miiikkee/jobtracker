@@ -2,14 +2,24 @@
 
 A Chrome extension that tracks your job applications, auto-reads Gmail to update statuses, and uses AI to prepare you for every interview.
 
-**All data stays in your browser. No server. No sign-up.**
+**Browser-local application storage. No custom backend or account registration. AI features send relevant inputs to Anthropic's API using your own key.**
+
+> Status: developer-mode Chrome extension; Chrome Web Store release is on the roadmap.
 
 ---
+
+## Engineering walkthrough
+
+- [Extension manifest](manifest.json): Chrome Manifest V3 permissions, background worker and supported job-site content scripts.
+- [AI workflow](src/utils/ai.js): structured job analysis, rule-based interview-stage prediction and four parallel question-generation calls.
+- [Gmail integration](src/utils/gmail.js): read-only OAuth, paginated retrieval, incremental filtering and AI-assisted status matching.
+
+The extension is intended for local use with user-provided credentials. Model outputs and predicted interview stages are advisory; they are not verified employer information.
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/jobtracker.git
+git clone https://github.com/miiikkee/jobtracker.git
 cd jobtracker
 npm install          # downloads PDF/Word resume parsing libs (optional)
 ```
@@ -35,7 +45,7 @@ Then in Chrome:
 - Connect your Gmail to auto-scan application confirmation emails
 - Auto-updates statuses (applied, interview scheduled, rejection)
 - Detects new applications and adds them to your list
-- Incremental scanning — only reads new emails since last sync
+- Incremental scanning — first scan covers up to 90 days; subsequent scans filter by the last sync time (up to 200 matching messages per scan).
 
 ### AI Interview Prep (per job)
 **Pass 1 — JD Analysis**
@@ -46,7 +56,7 @@ Then in Chrome:
 - Predicted round count, format, timeline, and focus per round
 - OA likelihood detection
 
-**Pass 3 — Question Bank (5 parallel AI calls)**
+**Pass 3 — Question Bank (4 parallel AI calls)**
 - HR Round: self-intro framework, motivation & logistics questions
 - Behavioral: 6 STAR-framework questions mapped to JD competencies
 - Technical: 8 questions across 3+ categories, mixed difficulty
@@ -76,7 +86,7 @@ Then in Chrome:
 
 ### 1. Clone the repo
 ```bash
-git clone https://github.com/YOUR_USERNAME/jobtracker.git
+git clone https://github.com/miiikkee/jobtracker.git
 cd jobtracker
 ```
 
@@ -133,8 +143,8 @@ Settings → Resume section → drag & drop or click to upload PDF/Word, or past
 
 - All job data is stored in `chrome.storage.local` on your device
 - Gmail token is stored locally and never sent to any third-party server
-- AI calls go directly from your browser to Anthropic's API using your own key
-- Resume text is stored locally only
+- AI calls go directly from your browser to Anthropic's API using your own key. Depending on the feature, request inputs can include job descriptions, resume content, and selected Gmail metadata or snippets.
+- Resume text is stored in the browser; relevant content may be sent to Anthropic for AI-assisted interview preparation.
 - Removing the extension deletes all data
 
 ---
