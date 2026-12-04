@@ -2,7 +2,7 @@
 
 A Chrome extension that tracks your job applications, auto-reads Gmail to update statuses, and uses AI to prepare you for every interview.
 
-**Browser-local application storage. No custom backend or account registration. AI features send relevant inputs to Anthropic's API using your own key.**
+**Browser-local application storage. No custom backend or account registration. AI features send job text, resume excerpts and Gmail metadata to Anthropic's API using your own key. See [Privacy](#privacy).**
 
 > Status: developer-mode Chrome extension; Chrome Web Store release is on the roadmap.
 
@@ -141,11 +141,19 @@ Settings → Resume section → drag & drop or click to upload PDF/Word, or past
 
 ## Privacy
 
-- All job data is stored in `chrome.storage.local` on your device
-- Gmail token is stored locally and never sent to any third-party server
-- AI calls go directly from your browser to Anthropic's API using your own key. Depending on the feature, request inputs can include job descriptions, resume content, and selected Gmail metadata or snippets.
-- Resume text is stored in the browser; relevant content may be sent to Anthropic for AI-assisted interview preparation.
-- Removing the extension deletes all data
+There is no JobTracker server and no account. What leaves your browser goes straight to Google, Anthropic or (if you turn it on) Notion, using your own credentials.
+
+| Data | Where it is kept | What is sent to Anthropic's API (your key) |
+|---|---|---|
+| Saved jobs, statuses, notes | `chrome.storage.local` | Job title, company and description text when you run AI analysis or interview prep |
+| Resume | `chrome.storage.local` | An excerpt: up to 1,500 characters for behavioral questions, up to 2,500 for resume matching |
+| Gmail | Nothing stored except the OAuth token and last scan time | For up to 200 matching emails per scan: sender, subject, date and Gmail's short snippet. Full email bodies are never fetched (`format=metadata`) |
+| Claude API key | `chrome.storage.local` | Sent only as the auth header to Anthropic |
+| Notion export (optional) | Token and database ID in `chrome.storage.local` | Nothing goes to Anthropic. When you click export, each job's company, role, status, applied date and URL are written to your own Notion database |
+
+- Gmail access is read-only (`gmail.readonly`). The token is never sent to Anthropic or anywhere else.
+- The first Gmail scan covers 90 days, and later scans only read mail newer than the last scan.
+- Removing the extension deletes all stored data.
 
 ---
 
